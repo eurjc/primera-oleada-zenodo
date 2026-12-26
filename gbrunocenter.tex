@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Giordano Bruno Center for Strategic Studies}}
+\fancyhead[R]{\small\textsc{Working Paper Series}}
+\fancyfoot[C]{\thepage}
+
+\title{\textbf{$title$}}
+\author{$author$ \\ \small Giordano Bruno Center for Strategic Studies \\ \small ORCID: 0000-0003-2989-0492}
+\date{$date$}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+$if(abstract)$
+\begin{abstract}
+\noindent $abstract$
+\end{abstract}
+$endif$
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.5cm}
+
+$body$
+
+\end{document}
