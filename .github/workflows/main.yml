@@ -1,0 +1,27 @@
+name: Compilar Primera Oleada (AZ-5)
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build_pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Pandoc y TeX Live (LuaLaTeX)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-luatex texlive-lang-spanish texlive-latex-extra
+      - name: Compilar los 8 PDFs
+        run: |
+          mkdir -p pdfs_zenodo
+          for f in manuscritos/*.md; do
+            base=$(basename "$f" .md)
+            pandoc "$f" --template=gbrunocenter.tex --pdf-engine=lualatex -o "pdfs_zenodo/${base}.pdf"
+          done
+      - name: Subir PDFs como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdfs-primera-oleada-zenodo
+          path: pdfs_zenodo/*.pdf
